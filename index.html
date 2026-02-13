@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animación de fondo con partículas */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .heart-particle {
+            font-size: 2rem;
+            animation: float-up 3s infinite ease-in;
+            opacity: 0.6;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            animation: slide-in 0.8s ease-out;
+        }
+
+        @keyframes slide-in {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: 3.5rem;
+            color: #ff1744;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .heart-big {
+            font-size: 8rem;
+            margin: 30px 0;
+            animation: bounce 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1) translateY(0);
+            }
+            50% {
+                transform: scale(1.15) translateY(-20px);
+            }
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 50px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff1744 0%, #d81b60 100%);
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 23, 68, 0.4);
+        }
+
+        .yes-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .no-btn {
+            background: #f0f0f0;
+            color: #333;
+            flex: 1;
+            min-width: 150px;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #e0e0e0;
+            transform: translateX(10px);
+        }
+
+        .success-screen {
+            display: none;
+            animation: fade-in 0.6s ease-out;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .success-screen.show {
+            display: block;
+        }
+
+        .success-title {
+            font-size: 3rem;
+            color: #ff1744;
+            margin-bottom: 20px;
+            animation: jump 0.6s ease-out;
+        }
+
+        @keyframes jump {
+            0% {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hearts-confetti {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .confetti-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: confetti-fall 3s ease-in forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .stars {
+            font-size: 2rem;
+            margin: 20px 0;
+        }
+
+        .message-success {
+            font-size: 1.3rem;
+            color: #ff1744;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .decorative-line {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff1744, #d81b60);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .heart-big {
+                font-size: 6rem;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas flotantes -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Pantalla de pregunta -->
+        <div id="question-screen" class="question-screen">
+            <div class="title">💕</div>
+            <div class="decorative-line"></div>
+            <h1 class="subtitle">¿Quieres ser mi San Valentín?</h1>
+            <div class="heart-big">❤️</div>
+            <p class="message">
+                Me encantaría compartir este día especial contigo. 
+                <br>Eres alguien muy especial para mí.
+                <br><br>¿Qué dices?
+            </p>
+            <div class="buttons-container">
+                <button class="yes-btn" onclick="handleYes()">¡Sí! 💕</button>
+                <button class="no-btn" onclick="handleNo()">No 😔</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de éxito -->
+        <div id="success-screen" class="success-screen">
+            <div class="success-title">¡¡¡ SÍ !!!</div>
+            <div class="stars">⭐ 💕 ⭐</div>
+            <p class="message-success">¡Eres la persona más especial para mí!</p>
+            <div class="decorative-line"></div>
+            <p style="font-size: 1.1rem; color: #666; margin-top: 30px;">
+                Esta será una San Valentín que nunca olvidarás 💝
+            </p>
+        </div>
+    </div>
+
+    <!-- Contenedor para confeti -->
+    <div class="hearts-confetti" id="confetti"></div>
+
+    <script>
+        // Crear partículas flotantes iniciales
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const heartEmojis = ['💕', '❤️', '💖', '💗', '💘', '💝'];
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle', 'heart-particle');
+                particle.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = '100%';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                particlesContainer.appendChild(particle);
+
+                // Recrear la partícula al terminar la animación
+                particle.addEventListener('animationend', () => {
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = '100%';
+                    particle.style.animationDelay = '0s';
+                });
+            }
+        }
+
+        // Crear confeti cuando dice "Sí"
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const heartEmojis = ['💕', '❤️', '💖', '💗', '💘', '💝', '✨', '⭐'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-heart');
+                confetti.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.fontSize = (Math.random() * 1 + 1.5) + 'rem';
+                confettiContainer.appendChild(confetti);
+
+                // Remover el confeti después de la animación
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3500);
+            }
+        }
+
+        function handleYes() {
+            // Reproducir sonido (opcional)
+            playHeartSound();
+
+            // Crear confeti
+            createConfetti();
+
+            // Crear múltiples rondas de confeti
+            setTimeout(() => createConfetti(), 500);
+            setTimeout(() => createConfetti(), 1000);
+
+            // Mostrar pantalla de éxito
+            setTimeout(() => {
+                document.getElementById('question-screen').style.display = 'none';
+                document.getElementById('success-screen').classList.add('show');
+            }, 500);
+        }
+
+        function handleNo() {
+            const noBtn = event.target;
+            // El botón se mueve cuando intenta hacer clic
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = (Math.random() * 200 - 100) + 'px';
+            noBtn.style.top = (Math.random() * 200 - 100) + 'px';
+
+            setTimeout(() => {
+                noBtn.style.position = 'relative';
+                noBtn.style.left = '0';
+                noBtn.style.top = '0';
+            }, 2000);
+        }
+
+        function playHeartSound() {
+            // Crear un sonido simple con Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = 400;
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                // Si no funciona el audio, continuar sin sonido
+            }
+        }
+
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', createParticles);
+    </script>
+</body>
+</html>
